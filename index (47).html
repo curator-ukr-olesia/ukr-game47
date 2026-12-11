@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Різдвяна мандрівка зі Святим Миколаєм · 10 клас</title>
+<meta name="claude:search" content="Інтерактивна різдвяна гра-квест з української літератури для 10 класу: 12 станцій-ялинкових кульок за творами «Кайдашева сім’я», «Хіба ревуть воли, як ясла повні?» і «Мартин Боруля», понад 50 завдань на 40 хвилин: тести, відповідності, послідовності, «правда чи міф», вписати слово. За кожну станцію Святий Миколай дарує подарунок, є таймер і диплом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: святкова, тепла, дитячо-захоплива, але по-шкільному чітка
+   IDEA: різдвяна ялинка-мапа — кожна станція це скляна кулька, що відкриває подарунок
+   PICTURE: нічне зимове село зі зіркою та Святим Миколаєм із мішком
+   COLOUR+TYPE: смарагдова хвоя, різдвяний червоний, золото, сніг; Lobster + Nunito
+   LAYOUT: сцена-герой, мішечок подарунків, 5 розділів-гірлянд з кульками, модальні станції, диплом */
+:root{color-scheme:light dark;--bg:light-dark(#fff7ec,#0a261d);--card:light-dark(#ffffff,#123628);--ink:light-dark(#1b2420,#fbf5ea);--mute:light-dark(#5b6660,#b9c9bf);--red:#c8102e;--red2:light-dark(#a50d25,#ff5a6e);--gold:#f5c542;--pine:#0f5a3f;--line:light-dark(#ecdcc4,#24503f);--ok:#1f9d55;--bad:#d93a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lobster",cursive;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(#071633,#16376b 75%,#2e5c94);color:#fff}
+.scene{position:relative;height:clamp(250px,44vh,420px)}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .ttl{position:relative;z-index:2;text-align:center;padding:clamp(22px,4vw,44px) 16px clamp(8px,3vw,40px);max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(34px,5.4vw,58px);color:#fff;text-shadow:0 3px 0 #8a0b1f,0 8px 30px rgba(0,0,0,.45)}
+.hero p{margin:.6em auto 0;max-width:620px;font-size:clamp(15px,1.7vw,18px);color:#eaf2ff}
+.bubble{position:absolute;z-index:3;left:max(4vw,12px);bottom:clamp(20px,5vh,48px);max-width:min(330px,56vw);background:#fffdf7;color:#2a1a10;border-radius:18px;padding:12px 16px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.bubble b{color:var(--red)}
+.bubble::after{content:"";position:absolute;right:-12px;bottom:22px;border:8px solid transparent;border-left:14px solid #fffdf7}
+@media(max-width:600px){.scene{height:auto;padding-top:250px;background:linear-gradient(transparent 249px,#cfe0f3 249px)}.scene>svg{height:250px;bottom:auto}.bubble{position:relative;left:auto;bottom:auto;max-width:none;margin:0 14px 18px;font-size:15px}.bubble::after{right:auto;left:50%;bottom:auto;top:-20px;border:10px solid transparent;border-bottom:12px solid #fffdf7}}
+</style>
+<header class="hero" aria-label="Зимова ніч зі Святим Миколаєм">
+  <canvas id="snow"></canvas>
+  <div class="ttl">
+    <h1>Різдвяна мандрівка зі Святим Миколаєм · 10 клас</h1>
+    <p>Узагальнення з української літератури: «Кайдашева сім’я», «Хіба ревуть воли, як ясла повні?», «Мартин Боруля». 12 станцій, понад 50 завдань, 40 хвилин.</p>
+  </div>
+  <div class="scene">
+  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071633"/><stop offset=".6" stop-color="#16376b"/><stop offset="1" stop-color="#2e5c94"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd76a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0f3"/></linearGradient>
+      <linearGradient id="robe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f0c22"/><stop offset=".5" stop-color="#d0162f"/><stop offset="1" stop-color="#8f0c22"/></linearGradient>
+      <g id="fir"><path d="M0 -70 L22 -30 L12 -30 L30 0 L-30 0 L-12 -30 L-22 -30Z" fill="#0f5a3f"/><path d="M0 -70 L22 -30 L12 -30 L30 0 L0 0Z" fill="#0a4430"/><rect x="-4" y="0" width="8" height="10" fill="#4a2b17"/><path d="M-14 -34 Q0 -40 14 -34" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></g>
+      <g id="hut"><rect x="-40" y="-40" width="80" height="44" fill="#f2e3c9"/><rect x="0" y="-40" width="40" height="44" fill="#ddc8a6"/><path d="M-52 -38 L0 -82 L52 -38Z" fill="#fff"/><path d="M0 -82 L52 -38 L0 -38Z" fill="#dde9f6"/><rect x="-26" y="-28" width="18" height="16" fill="#ffcf4a"/><rect x="10" y="-28" width="18" height="16" fill="#ffb938"/><rect x="-3" y="-12" width="12" height="16" fill="#7a4a26"/></g>
+      <circle id="st" r="1.6" fill="#fff"/>
+    </defs>
+        <g opacity=".9"><use href="#st" x="80" y="60"/><use href="#st" x="190" y="130"/><use href="#st" x="300" y="40"/><use href="#st" x="430" y="110"/><use href="#st" x="520" y="30"/><use href="#st" x="680" y="70"/><use href="#st" x="760" y="150"/><use href="#st" x="880" y="40"/><use href="#st" x="990" y="120"/><use href="#st" x="1110" y="60"/><use href="#st" x="40" y="190"/><use href="#st" x="1160" y="200"/><use href="#st" x="620" y="180"/><use href="#st" x="350" y="200"/></g>
+    <g transform="translate(0 130)"><circle cx="1020" cy="90" r="85" fill="url(#glow)"/>
+    <path d="M1020 40 L1030 80 L1070 90 L1030 100 L1020 140 L1010 100 L970 90 L1010 80Z" fill="#fff3b0"/>
+    <path d="M1020 62 L1025 85 L1048 90 L1025 95 L1020 118 L1015 95 L992 90 L1015 85Z" fill="#fff"/></g>
+    <path d="M0 330 Q200 270 420 320 T820 300 T1200 310 V460 H0Z" fill="#b8cfe8"/>
+    <g><use href="#fir" x="90" y="318"/><use href="#fir" x="150" y="306" transform="scale(1)"/><use href="#fir" x="980" y="312"/><use href="#fir" x="1050" y="300"/><use href="#fir" x="1130" y="312"/></g>
+    <use href="#hut" x="300" y="318"/><use href="#hut" x="440" y="326"/><use href="#hut" x="880" y="314"/>
+    <path d="M0 380 Q300 340 600 372 T1200 360 V460 H0Z" fill="url(#hill)"/>
+    <!-- Святий Миколай -->
+    <g transform="translate(700 420)">
+      <ellipse cx="0" cy="6" rx="110" ry="14" fill="#9db7d6" opacity=".6"/>
+      <line x1="-70" y1="4" x2="-70" y2="-250" stroke="#d9a520" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-70 -250 q0 -34 28 -34 q26 0 26 24 q0 18 -18 18" fill="none" stroke="#f5c542" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-58 0 L-40 -170 Q0 -196 40 -170 L62 0Z" fill="url(#robe)"/>
+      <path d="M-8 -175 L-12 0 L12 0 L8 -175Z" fill="#f5c542"/>
+      <path d="M-58 0 L62 0 L60 -12 L-56 -12Z" fill="#f5c542"/>
+      <path d="M-46 -150 Q-80 -110 -66 -78" stroke="#a50d25" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <circle cx="-68" cy="-80" r="11" fill="#f3d2b5"/>
+      <path d="M44 -150 Q86 -126 96 -92" stroke="#a50d25" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M70 -110 Q130 -150 150 -60 Q160 0 100 2 Q48 0 56 -60 Q60 -100 70 -110Z" fill="#8b5a2b"/>
+      <path d="M70 -110 Q100 -126 118 -112" stroke="#6b4320" stroke-width="6" fill="none"/>
+      <rect x="84" y="-142" width="26" height="24" rx="3" fill="#c8102e"/><rect x="94" y="-142" width="6" height="24" fill="#f5c542"/>
+      <rect x="112" y="-136" width="20" height="20" rx="3" fill="#1f8a5c"/><rect x="120" y="-136" width="4" height="20" fill="#fff"/>
+      <circle cx="0" cy="-205" r="26" fill="#f3d2b5"/>
+      <path d="M-28 -206 Q-30 -150 0 -132 Q30 -150 28 -206 Q14 -190 0 -192 Q-14 -190 -28 -206Z" fill="#fff"/>
+      <path d="M-12 -196 Q0 -188 12 -196" stroke="#e6e6e6" stroke-width="5" fill="none"/>
+      <circle cx="-9" cy="-210" r="2.6" fill="#2a1a10"/><circle cx="9" cy="-210" r="2.6" fill="#2a1a10"/>
+      <path d="M-24 -226 Q0 -300 24 -226Z" fill="#f5c542"/><path d="M0 -290 L0 -230" stroke="#c8102e" stroke-width="5"/><path d="M-11 -262 L11 -262" stroke="#c8102e" stroke-width="5"/>
+    </g>
+  </svg>
+  <div class="bubble" id="bubble">Вітаю, юний читачу! Обирай будь-яку кульку на ялинці знань — за кожну пройдену станцію я покладу тобі подарунок.</div>
+  </div>
+</header>
+
+<style>
+.sack{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.sack .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(4vw,14px)}
+.sack label{font-weight:800;font-size:15px}
+.sack input{font:inherit;font-size:16px;border:0;border-radius:10px;padding:8px 12px;width:min(220px,48vw);color:#222;background:#fff}
+.meter{flex:1 1 220px;display:flex;align-items:center;gap:10px}
+.track{flex:1;height:14px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff1a8);border-radius:9px;transition:width .6s}
+.cnt{font-weight:800;white-space:nowrap}
+.gifts{display:flex;flex-wrap:wrap;gap:2px;font-size:20px;line-height:1;max-width:100%}
+.gifts span{display:inline-block;animation:pop .5s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+.ghost{background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:10px;padding:6px 12px;min-height:40px;font-size:14px;font-weight:700}
+</style>
+<div class="sack" role="region" aria-label="Мішечок подарунків">
+  <div class="wrap">
+    <label for="nm">Твоє ім’я:</label><input id="nm" maxlength="40" placeholder="Ім’я для диплома" autocomplete="off">
+    <div class="meter"><span aria-hidden="true">🎁</span><div class="track"><div class="fill" id="fill"></div></div><span class="cnt" id="cnt">0 / 12<</span><span class="cnt" id="tm" title="Час на виконання">⏱ 40:00</span></div>
+    <div class="gifts" id="gifts" aria-label="Отримані подарунки"></div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:6px}
+.how{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:14px 16px;font-size:16px}
+.how b{color:var(--red2)}
+.sec{margin-top:clamp(34px,5vw,56px)}
+.sech{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-bottom:10px;border-bottom:3px dotted var(--line)}
+.sech h2{font-size:clamp(28px,3.6vw,40px);color:var(--red2)}
+.sech span{color:var(--mute);font-weight:700}
+.garland{height:26px;margin:6px 0 4px;background:radial-gradient(circle at 50% 30%,var(--gold) 0 5px,transparent 6px) 0 0/44px 26px repeat-x,radial-gradient(circle at 50% 30%,var(--red) 0 5px,transparent 6px) 22px 6px/44px 26px repeat-x}
+.tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));gap:18px 14px;margin-top:10px}
+.ball{position:relative;background:none;border:0;color:var(--ink);text-align:center;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:16px}
+.ball .orb{position:relative;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-family:"Lobster",cursive;font-size:40px;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 8%,transparent 22%),radial-gradient(circle at 50% 55%,var(--c1),var(--c2));box-shadow:0 10px 18px rgba(0,0,0,.22),inset -8px -10px 18px rgba(0,0,0,.25);transition:transform .25s}
+.ball .orb::before{content:"";position:absolute;top:-12px;left:50%;width:26px;height:14px;transform:translateX(-50%);background:linear-gradient(90deg,#b8860b,#ffe28a,#b8860b);border-radius:4px}
+.ball .orb::after{content:"";position:absolute;top:-30px;left:50%;width:2px;height:20px;background:var(--mute);opacity:.5}
+.ball:hover .orb,.ball:focus-visible .orb{transform:rotate(-6deg) scale(1.06)}
+.ball .au{font-weight:800;font-size:14px;line-height:1.25}
+.ball .wk{font-size:14px;color:var(--mute);line-height:1.25}
+.ball .stars{font-size:15px;color:var(--gold);letter-spacing:1px;min-height:18px;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.ball.done .orb{font-family:inherit;font-size:46px}
+.ball.done .orb>i{position:absolute;bottom:-4px;right:-4px;font-style:normal;font-size:14px;background:var(--ok);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;border:3px solid var(--bg)}
+</style>
+<main class="band"><div class="wrap">
+  <div class="intro">
+    <div class="how">🎄 <b>Як грати.</b> Обери кульку-станцію. Спершу прочитай «Пригадаймо» — коротку теорію, потім виконай усі завдання станції (їх 4–5). На все — 40 хвилин: таймер стартує з першою станцією.</div>
+    <div class="how">⭐ <b>Зірочки.</b> Без жодної помилки — 3 зірки, з однією — 2, з більшою кількістю — 1. Помилятися можна: пробуй ще!</div>
+    <div class="how">🎁 <b>Подарунки.</b> За кожну станцію Святий Миколай кладе дарунок у мішечок, за весь розділ — особливий сюрприз, а за всі 12 — диплом.</div>
+  </div>
+  <div id="map"></div>
+</div></main>
+
+<style>
+.diploma{background:var(--pine);color:#fff8e6}
+.dip{max-width:860px;margin:0 auto;background:#fffaf0;color:#2a1a10;border-radius:22px;padding:clamp(22px,4vw,44px);text-align:center;border:8px double var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.dip h2{font-size:clamp(34px,5vw,52px);color:var(--red)}
+.dip .who{font-family:"Lobster",cursive;font-size:clamp(28px,4vw,40px);color:var(--pine);margin:.3em 0}
+.dip .gg{font-size:26px;line-height:1.4;margin:14px 0;word-break:break-all}
+.dip .lock{color:#6b5a48}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:800;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.dip .btn.alt{color:#2a1a10;border-color:#d8c7a7}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+footer{padding:22px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px}
+</style>
+<section class="band diploma" aria-label="Диплом">
+  <div class="dip" id="dip"></div>
+</section>
+<footer>Станції укладено за навчальною програмою «Література (українська та зарубіжна)» для 10 класу; твори «Кайдашева сім’я», «Хіба ревуть воли, як ясла повні?», «Мартин Боруля». Прогрес зберігається лише в цьому браузері.</footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,15,12,.72);display:none;align-items:flex-start;justify-content:center;padding:max(3vh,10px) 10px;overflow-y:auto}
+.ov.on{display:flex}
+.pan{position:relative;width:min(780px,100%);background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.4);overflow:hidden;margin-bottom:20px}
+.ph{padding:20px 22px 16px;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c1))}
+.ph small{font-weight:800;opacity:.9}
+.ph h3{font-size:clamp(26px,3.6vw,36px);margin-top:4px}
+.ph .au{font-weight:700;opacity:.95}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:24px;line-height:1}
+.pb{padding:18px 22px 22px}
+.theory{background:light-dark(#fff6e2,#0d2b20);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:16px}
+.theory h4{margin:0 0 6px;font-size:18px;color:var(--red2)}
+.theory p{margin:.45em 0}
+.tl{margin-top:10px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.steps{display:flex;gap:8px;margin:18px 0 10px;align-items:center;font-weight:800;color:var(--mute);font-size:14px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--line)}.dot.cur{background:var(--gold)}.dot.ok{background:var(--ok)}
+.q{font-weight:800;font-size:18px;margin:4px 0 12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;font-size:16px}
+.opt:hover{border-color:var(--gold)}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.opt.pick{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold) inset}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tf{display:grid;gap:10px}
+.tfr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px 8px 14px;font-size:16px}
+.tfr.good{border-color:var(--ok)}.tfr.wrong{border-color:var(--bad);animation:shake .4s}
+.tfb{display:flex;gap:6px}
+.tfb button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:44px;font-size:14px;font-weight:700}
+.tfb button.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt .col{display:grid;gap:8px;align-content:start}
+.mt .opt{font-size:15px}
+.mt .opt.done{background:var(--ok);border-color:var(--ok);color:#fff;opacity:.85}
+.ans{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;padding:8px;border:2px dashed var(--gold);border-radius:12px;margin-bottom:10px;counter-reset:n}
+.ans .chip{counter-increment:n}.ans .chip::before{content:counter(n)". ";font-weight:800}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:22px;padding:8px 14px;min-height:44px;font-size:15px}
+.word{display:flex;flex-wrap:wrap;gap:10px}
+.word input{flex:1 1 220px;font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:16px;display:none}
+.fb.on{display:block}.fb.g{background:light-dark(#e3f6ea,#123f28);border:2px solid var(--ok)}.fb.b{background:light-dark(#fde8e8,#4a1a1a);border:2px solid var(--bad)}
+.act{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:14px}
+@media(max-width:600px){.mt{grid-template-columns:1fr 1fr;gap:6px}.mt .opt{font-size:14px;padding:8px}.pb{padding:16px 14px 18px}.tfr{grid-template-columns:1fr}}
+/* подарунок */
+.gift{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(5,15,12,.8);padding:16px}
+.gift.on{display:grid}
+.gcard{position:relative;width:min(460px,100%);background:#fffaf0;color:#2a1a10;border-radius:24px;padding:26px 22px;text-align:center;border:6px solid var(--gold);animation:pop .55s}
+.gcard h3{font-size:32px;color:var(--red)}
+.box{font-size:92px;line-height:1.1;margin:10px 0;animation:spin 1.1s}
+@keyframes spin{0%{transform:scale(.2) rotate(-40deg)}60%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1)}}
+.gname{font-weight:800;font-size:20px}
+.gst{font-size:28px;color:#e0a800;margin:6px 0}
+.bonus{margin-top:10px;background:#fff0c2;border-radius:12px;padding:10px;font-weight:700}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:61}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="pan" id="pan"></div></div>
+<div class="gift" id="gift" role="dialog" aria-modal="true"><div class="gcard" id="gcard"></div></div>
+<canvas id="conf"></canvas>
+
+<script>
+{
+const SEC=[
+ {n:"Іван Нечуй-Левицький. «Кайдашева сім’я»",c:["#1f9d6b","#0b4a33"],bonus:["🍐","Золота груша миру — за весь твір!"]},
+ {n:"Панас Мирний, Іван Білик. «Хіба ревуть воли, як ясла повні?»",c:["#c27c0e","#5e3a05"],bonus:["🐂","Віл-оберіг — за весь твір!"]},
+ {n:"Іван Карпенко-Карий. «Мартин Боруля»",c:["#e0243f","#7d0718"],bonus:["🎄","Велика різдвяна ялинка — за весь твір!"]}
+];
+const ST=[
+// ===== КАЙДАШЕВА СІМ'Я
+{s:0,a:"Нечуй-Левицький",w:"Автор і повість",g:["🖋️","Перо письменника"],
+th:`<p><b>Іван Нечуй-Левицький</b> (справжнє прізвище — Левицький, 1838–1918) народився в Стеблеві на Київщині в родині священника, навчався в Київській духовній академії. Багато років учителював далеко від України — у Седльці, Каліші, Кишиневі. Помер 1918 року в Києві в бідності й самотності.</p><p>Майстер реалістичної прози: «Микола Джеря», «Хмари», «Баба Параска та баба Палажка», «Кайдашева сім’я».</p><p><b>«Кайдашева сім’я»</b> (1878) — соціально-побутова повість. Події відбуваються в селі <b>Семигори над Россю</b> невдовзі після скасування кріпацтва (1861). Повість відкривається розлогим пейзажем Семигір. Наскрізний тон — <b>сміх крізь сльози</b>: за гумором — біль автора за моральний занепад людей.</p>`,
+tl:"<b>Соціально-побутова повість</b> — епічний твір середнього обсягу про побут, звичаї та стосунки людей певного суспільного середовища.",
+q:[{t:"mc",q:"Яке справжнє прізвище письменника?",o:["Левицький","Тобілевич","Рудченко","Кайдаш"]},
+ {t:"mc",q:"Де відбуваються події повісті?",o:["У селі Семигори над Россю","У Пісках на Полтавщині","У Києві на Подолі","У Біївцях"]},
+ {t:"mc",q:"До якого жанру належить «Кайдашева сім’я»?",o:["Соціально-побутова повість","Історичний роман","Комедія","Новела"]},
+ {t:"tf",q:"Правда чи міф?",s:[["Події повісті відбуваються після скасування кріпацтва.",1],["Нечуй-Левицький наприкінці життя був багатим і знаменитим.",0],["Письменник навчався в Київській духовній академії.",1],["Повість починається пейзажем Семигір.",1]]},
+ {t:"mc",q:"Як найточніше назвати тон повісті?",o:["Сміх крізь сльози","Урочистий пафос","Містичний жах","Холодна байдужість"]}]},
+{s:0,a:"Нечуй-Левицький",w:"Сюжет: від весілля до груші",g:["🛞","Колесо від стельмаха Кайдаша"],
+th:`<p><b>Омелько Кайдаш</b> — селянин-стельмах, колишній кріпак, живе з дружиною <b>Марусею</b> і синами <b>Карпом</b> та <b>Лавріном</b>. Старший, Карпо, одружується з <b>Мотрею Довбиш</b>, молодший, Лаврін, — з <b>Мелашкою</b> з Біївців.</p><p>Спершу свекруха лагідна, та скоро починаються сварки. Мотря не поступається Кайдашисі, і в одній із бійок <b>вибиває свекрусі око</b>. Мелашка, не витримавши знущань, <b>тікає до батьків</b>, і Лаврін повертає її додому. Кайдаш дедалі більше п’є, йому ввижаються «чорти», і зрештою він гине.</p><p>Брати ділять господарство, живуть у двох хатах поруч, та сварки не вщухають: через курей, через город, а найдовше — через <b>грушу на межі</b>, аж до позовів у волості. Наприкінці <b>груша всохла</b> — зник і привід для найбільшої ворожнечі.</p>`,
+tl:"<b>Сюжет</b> — система подій у творі; <b>кульмінація</b> — найвища точка напруження (тут — найзапекліші бійки родини).",
+q:[{t:"order",q:"Розстав події повісті в правильному порядку.",o:["Весілля Карпа і Мотрі","Весілля Лавріна і Мелашки","Мелашка тікає до батьків","Лаврін повертає Мелашку","Суперечка за грушу","Груша всохла"]},
+ {t:"mc",q:"Через що тривала найдовша сварка двох Кайдашевих дворів?",o:["Через грушу на межі","Через скриню з посагом","Через батькового коня","Через сінокіс над Россю"]},
+ {t:"mc",q:"Чим закінчилася суперечка за грушу?",o:["Груша всохла","Грушу зрубав волосний","Лаврін продав свою хату","Брати поділили груші порівну"]},
+ {t:"tf",q:"Правда чи міф?",s:[["У бійці Мотря вибила свекрусі око.",1],["Мелашка тікала від свекрухи до батьків.",1],["Кайдашиха завжди жила з невістками в мирі.",0],["Брати після поділу жили в двох хатах поруч.",1]]},
+ {t:"mc",q:"Що ввижалося Омелькові Кайдашу, коли він пиячив?",o:["Чорти","Ангели","Покійна мати","Козаки"]}]},
+{s:0,a:"Нечуй-Левицький",w:"Хто є хто в родині Кайдашів",g:["🏠","Біла хатка в садку"],
+th:`<p><b>Омелько Кайдаш</b> — роботящий стельмах, побожний, але слабкий, дедалі більше п’є, у родині не має влади.</p><p><b>Маруся Кайдашиха</b> — замолоду довго служила в панів і набралася «панських» манер: любить, щоб невістки їй кланялися й цілували руку, лицемірна, сварлива, хоче всім верховодити.</p><p><b>Карпо</b> — старший син: похмурий, мовчазний, грубуватий, упертий. <b>Лаврін</b> — молодший: веселий, жартівливий, ніжний, мрійливий.</p><p><b>Мотря</b> — працьовита, але горда, гостра на язик, нікому не поступиться. <b>Мелашка</b> — тиха, лагідна, вразлива, тужить за рідною домівкою.</p>`,
+tl:"<b>Характеристика персонажа</b> складається з портрета, вчинків, мови (мовна характеристика) та ставлення до інших.",
+q:[{t:"match",q:"Знайди пари: персонаж і його характер.",p:[["Карпо","похмурий, упертий старший син"],["Лаврін","веселий, мрійливий молодший син"],["Мотря","горда, гостра на язик невістка"],["Мелашка","тиха, лагідна невістка"]]},
+ {t:"mc",q:"Ким працював Омелько Кайдаш?",o:["Стельмахом","Ковалем","Шевцем","Чумаком"]},
+ {t:"mc",q:"Звідки в Кайдашихи «панські» манери?",o:["Замолоду довго служила в панів","Походила з дворянського роду","Навчалася в пансіоні","Була дружиною писаря"]},
+ {t:"match",q:"Ще кілька пар.",p:[["Біївці","рідне село Мелашки"],["Довбиш","родина Мотрі"],["Кайдашиха","любить, щоб невістки цілували їй руку"],["Омелько","побожний, але п’є"]]},
+ {t:"word",q:"Як звали дружину Омелька Кайдаша? (лише ім’я)",a:["маруся","марія","марися"]}]},
+{s:0,a:"Нечуй-Левицький",w:"Проблематика, гумор і теорія",g:["🍯","Глечик меду для миру"],
+th:`<p><b>Проблеми повісті:</b> руйнування родини, конфлікт поколінь (свекруха — невістки, батьки — діти), егоїзм і дріб’язкові власницькі інстинкти, бездуховність, наслідки кріпацтва і темряви (неосвіченості).</p><p><b>Засоби комічного:</b> гумор (лагідний сміх), іронія (прихована насмішка), сатира (гостре висміювання вад), гіпербола (перебільшення), комізм ситуацій (бійки через грушу, курей) і мовний комізм (дотепні діалоги).</p><p><b>Груша</b> — символ дріб’язкової ворожнечі, через яку рідні люди стають ворогами. Повість — зразок <b>реалізму</b>: типові герої в типових обставинах.</p>`,
+tl:"<b>Реалізм</b> — напрям, що правдиво й типізовано зображує життя; <b>«сміх крізь сльози»</b> — гумор, за яким прихований сум.",
+q:[{t:"match",q:"З’єднай засіб комічного і його пояснення.",p:[["Гумор","лагідний, доброзичливий сміх"],["Іронія","прихована насмішка"],["Сатира","гостре висміювання вад"],["Гіпербола","художнє перебільшення"]]},
+ {t:"mc",q:"Що символізує груша на межі?",o:["Дріб’язкову ворожнечу, що руйнує родину","Багатство Кайдашів","Кохання Лавріна і Мелашки","Козацьку славу"]},
+ {t:"mc",q:"Який конфлікт є одним із головних у повісті?",o:["Конфлікт поколінь і родинний розбрат","Війна з татарами","Боротьба за дворянство","Конфлікт з паном-поляком"]},
+ {t:"tf",q:"Правда чи міф?",s:[["У повісті переважає комізм ситуацій і мовний комізм.",1],["«Кайдашева сім’я» — зразок романтизму з фантастичними героями.",0],["Автор висміює егоїзм і дріб’язковість.",1]]},
+ {t:"mc",q:"Що означає «типові герої в типових обставинах»?",o:["Герої й події правдиві, характерні для свого часу","Герої — казкові істоти","Події відбуваються в майбутньому","Герої — історичні особи"]}]},
+// ===== ХІБА РЕВУТЬ ВОЛИ
+{s:1,a:"Панас Мирний, Іван Білик",w:"Автори та історія роману",g:["📜","Женевське видання 1880 року"],
+th:`<p><b>Панас Мирний</b> (Опанас Рудченко, 1849–1920) народився в Миргороді; усе життя служив чиновником у Полтаві, а писав під псевдонімом, таємно. Інші твори: роман «Повія», оповідання «Лихо давнє й сьогочасне», «Голодна воля».</p><p>Його брат <b>Іван Білик</b> (Іван Рудченко, 1845–1905) — критик і фольклорист. Панас написав повість <b>«Чіпка»</b>, а Іван порадив її розширити: показати, як суспільство формує людину, додати історію села. Так постав спільний роман.</p><p>Роман завершено 1875 року, але через <b>Емський указ</b> (1876) і цензуру його надрукували лише <b>1880 року в Женеві</b> за сприяння Михайла Драгоманова.</p><p><b>Назва</b> — риторичне запитання, що перегукується з біблійною Книгою Йова: воли не ревуть, коли ясла повні, а люди не бунтують, поки їх не доведено до відчаю. Кривда породжує зло.</p>`,
+tl:"<b>Риторичне запитання</b> — запитання, що не потребує відповіді, а загострює думку (саме ним є назва роману).",
+q:[{t:"mc",q:"Яке справжнє прізвище Панаса Мирного?",o:["Рудченко","Левицький","Тобілевич","Білик"]},
+ {t:"mc",q:"Хто співавтор роману?",o:["Брат Іван Білик","Михайло Драгоманов","Іван Франко","Іван Нечуй-Левицький"]},
+ {t:"mc",q:"Де і коли вперше видано роман?",o:["У Женеві 1880 року","У Києві 1875 року","У Полтаві 1861 року","У Львові 1905 року"]},
+ {t:"tf",q:"Правда чи міф?",s:[["Панас Мирний служив чиновником у Полтаві.",1],["Перша версія твору — повість «Чіпка».",1],["Роман вільно надрукували в Україні одразу після написання.",0],["Назва роману — риторичне запитання.",1]]},
+ {t:"mc",q:"Яку думку передає назва роману?",o:["Люди бунтують, коли їх доведено до відчаю кривдою","Воли — найважливіше в господарстві","Багатство робить людину щасливою","Праця на землі — найкраща доля"]}]},
+{s:1,a:"Панас Мирний, Іван Білик",w:"Композиція і сюжет",g:["🌾","Сніп пшениці"],
+th:`<p>Роман має <b>чотири частини</b> і поєднує дві лінії: життя Чіпки та <b>історію села Піски</b> — від козацьких часів через кріпацтво до «волі» 1861 року (історія панів Польових). Розповідь починається з юного Чіпки, а потім повертається в минуле — це <b>ретроспекція</b>.</p><p><b>Чіпка Варениченко</b> росте без батька з матір’ю <b>Мотрею</b> і бабусею <b>Оришкою</b>, яка розповідає казки про Правду і Кривду. Хлопець пасе громадських овець, рано пізнає несправедливість. Коли в нього <b>відбирають землю</b>, він зневірюється й гуляє з <b>Лушнею, Матнею та Явтухом</b>. Кохання до <b>Галі</b>, доньки Максима Гудзя, на час змінює його: Чіпка одружується, стає <b>гласним земства</b>, бореться за правду для громади. Та його виключають — і він повертається до розбою, доходить до вбивств. Чіпку заарештовують і засилають на <b>каторгу до Сибіру</b>.</p>`,
+tl:"<b>Ретроспекція</b> — композиційний прийом: повернення розповіді в минуле, щоб пояснити теперішнє.",
+q:[{t:"order",q:"Відтвори долю Чіпки.",o:["Росте з матір’ю та бабусею Оришкою","У Чіпки відбирають землю","Гуляє з Лушнею, Матнею та Явтухом","Одружується з Галею","Стає гласним земства","Арешт і каторга в Сибіру"]},
+ {t:"word",q:"Як називається село, де відбуваються події роману?",a:["піски"]},
+ {t:"mc",q:"Що таке ретроспекція?",o:["Повернення розповіді в минуле","Опис природи","Розмова двох персонажів","Авторське пояснення до п’єси"]},
+ {t:"mc",q:"Скільки частин у романі?",o:["Чотири","Дві","Сім","Десять"]},
+ {t:"tf",q:"Правда чи міф?",s:[["Роман поєднує долю Чіпки та історію села.",1],["Ставши гласним, Чіпка боронив громаду від кривди.",1],["Роман закінчується тим, що Чіпка стає паном.",0]]}]},
+{s:1,a:"Панас Мирний, Іван Білик",w:"Чіпка, Грицько та інші",g:["⚖️","Терези правди"],
+th:`<p><b>Чіпка</b> — «пропаща сила»: розумний, сильний, гарячий, з загостреним почуттям справедливості. Кривда й безземелля штовхають його на шлях злочину; його бунт — стихійний, одинокий, тому й приречений.</p><p><b>Грицько Чупруненко</b> — товариш дитинства, протилежність Чіпці: працьовитий, обережний, дбає лише про власну хату й родину; його ідеал — «аби мені добре». Дружина Грицька — <b>Христя</b>.</p><p><b>Мотря</b> — мати Чіпки, жінка тяжкої долі, що безмежно любить сина. <b>Оришка</b> — бабуся-казкарка. <b>Галя</b> — щира, любляча дружина, намагається повернути Чіпку до добра. <b>Максим Гудзь</b> — батько Галі, колишній солдат із бурхливим минулим, згодом заможний господар.</p>`,
+tl:"<b>Антитеза в системі образів</b> — протиставлення персонажів (Чіпка — Грицько), що підкреслює їхні відмінності.",
+q:[{t:"match",q:"Хто є хто?",p:[["Чіпка","бунтар, «пропаща сила»"],["Грицько","дбає лише про власний добробут"],["Галя","дружина Чіпки"],["Оришка","бабуся з казками про Правду і Кривду"]]},
+ {t:"mc",q:"Що означає вислів «пропаща сила» щодо Чіпки?",o:["Сильна, обдарована людина, чиї сили змарновано на зло","Людина, яка втратила здоров’я","Персонаж, що загубився в лісі","Слабкий і лінивий герой"]},
+ {t:"mc",q:"Хто такий Максим Гудзь?",o:["Батько Галі","Пан Польовий","Друг Грицька","Волосний писар"]},
+ {t:"match",q:"Ще кілька пар.",p:[["Мотря","мати Чіпки"],["Христя","дружина Грицька"],["Лушня, Матня, Явтух","розбійницька ватага"],["Польові","пани з історії села"]]},
+ {t:"mc",q:"Який прийом використано в парі «Чіпка — Грицько»?",o:["Антитеза (протиставлення)","Гіпербола","Алегорія","Ретроспекція"]}]},
+{s:1,a:"Панас Мирний, Іван Білик",w:"Проблематика й теорія",g:["🐂","Ярмо, що стало вільним"],
+th:`<p><b>Проблеми роману:</b> соціальна несправедливість, кріпацтво і «воля» 1861 року, пошук правди, злочин і кара, вплив середовища на формування особистості, батьки й діти, кохання і родина.</p><p><b>Соціально-психологічний роман</b> — новаторський жанр: автори показують не лише події, а й внутрішній світ героя, причини його вчинків, вплив суспільства на людину.</p><p><b>Засоби психологізму:</b> внутрішні монологи, сни, переживання, пейзаж, що віддзеркалює стан героя. Роман епічний за розмахом: поєднує історію кількох поколінь села й долю однієї людини.</p>`,
+tl:"<b>Психологізм</b> — глибоке зображення внутрішнього світу персонажа; <b>соціально-психологічний роман</b> — роман про вплив суспільства на психологію людини.",
+q:[{t:"mc",q:"До якого жанру належить «Хіба ревуть воли, як ясла повні?»?",o:["Соціально-психологічний роман","Соціально-побутова повість","Комедія","Історична поема"]},
+ {t:"match",q:"З’єднай поняття і пояснення.",p:[["Ретроспекція","повернення в минуле"],["Психологізм","зображення внутрішнього світу"],["Риторичне запитання","назва роману"],["Пейзаж","опис природи, що віддзеркалює настрій"]]},
+ {t:"mc",q:"Яка думка роману найголовніша?",o:["Соціальна кривда калічить долю навіть сильної людини","Багатство — головна мета життя","Важка праця завжди винагороджується","Минуле не впливає на сьогодення"]},
+ {t:"tf",q:"Правда чи міф?",s:[["У романі порушено проблему злочину і кари.",1],["Автори показують вплив середовища на людину.",1],["Роман не має жодного зв’язку з історією України.",0]]}]},
+// ===== МАРТИН БОРУЛЯ
+{s:2,a:"Карпенко-Карий",w:"Автор і театр корифеїв",g:["🎭","Театральна маска корифеїв"],
+th:`<p><b>Іван Карпенко-Карий</b> (Іван Тобілевич, 1845–1907) народився в с. Арсенівка на Херсонщині. Псевдонім утворив від імені батька (Карпо) та героя Шевченкової поеми «Наймичка» (Карий).</p><p>Служив канцеляристом, секретарем поліції в Єлисаветграді; за політичну «неблагонадійність» його звільнили й вислали до <b>Новочеркаська</b> під нагляд поліції. Саме на засланні він написав <b>«Мартина Борулю»</b> (1886).</p><p>Родина Тобілевичів — гордість театру: брати <b>Микола Садовський</b> і <b>Панас Саксаганський</b>, сестра <b>Марія Садовська-Барілотті</b>. Разом із <b>Марком Кропивницьким</b> і Михайлом Старицьким вони творили <b>театр корифеїв</b> (з 1882 року). Інші п’єси Карпенка-Карого: «Сто тисяч», «Хазяїн», «Безталанна», «Суєта».</p>`,
+tl:"<b>Театр корифеїв</b> — перший український професійний театр кінця XIX ст.; корифей — провідний, найвизначніший митець.",
+q:[{t:"mc",q:"Від чого утворено псевдонім «Карпенко-Карий»?",o:["Від імені батька Карпа та героя Шевченкової «Наймички»","Від назви села і річки","Від прізвищ двох братів","Від імені героя «Мартина Борулі»"]},
+ {t:"match",q:"Родина й соратники.",p:[["Микола Садовський","брат, актор і режисер"],["Панас Саксаганський","брат, актор"],["Марія Садовська-Барілотті","сестра, актриса й співачка"],["Марко Кропивницький","один із засновників театру корифеїв"]]},
+ {t:"mc",q:"Де Карпенко-Карий написав «Мартина Борулю»?",o:["На засланні в Новочеркаську","У Києві","У Парижі","У Полтаві"]},
+ {t:"tf",q:"Правда чи міф?",s:[["Справжнє прізвище драматурга — Тобілевич.",1],["Карпенко-Карий написав комедію «Сто тисяч».",1],["Театр корифеїв виник у XX столітті.",0]]},
+ {t:"word",q:"Справжнє прізвище Карпенка-Карого?",a:["тобілевич"]}]},
+{s:2,a:"Карпенко-Карий",w:"Сюжет: погоня за дворянством",g:["📄","Дворянська грамота"],
+th:`<p>Багатий хлібороб <b>Мартин Боруля</b> має старі папери й мріє, щоб його визнали <b>дворянином</b>. Він роками судиться, наймає повіреного, витрачає гроші.</p><p>Удома запроваджує «благородні» порядки: велить родині говорити «по-панському», сина <b>Степана</b>, дрібного чиновника в місті, мріє бачити великим паном, а доньку <b>Мариську</b> хоче видати тільки за «благородного». Тому він відмовляє сватам від сусіди <b>Гервасія Гуляницького</b>, хоч Мариська кохає його сина <b>Миколу</b>. Сватання «благородного» жениха закінчується конфузом.</p><p>Фінал: у визнанні дворянства відмовлено — у давніх документах прізвище записано як <b>«Беруля»</b>, а не «Боруля». Мартин <b>палить папери</b>, зрікається мрії й дає згоду на шлюб Мариськи з Миколою.</p>`,
+tl:"<b>Експозиція, зав’язка, кульмінація, розв’язка</b> — елементи сюжету; розв’язка комедії — звістка про «Берулю» і спалені папери.",
+q:[{t:"order",q:"Розстав події комедії по порядку.",o:["Мартин відмовляє сватам Гуляницького","Невдале сватання «благородного» жениха","Звістка про відмову через «Берулю»","Мартин палить документи","Згода на шлюб Мариськи й Миколи"]},
+ {t:"mc",q:"Чому Мартинові відмовили у дворянстві?",o:["У документах прізвище записано як «Беруля»","Він не заплатив повіреному","Сусід доніс на нього","Документи вкрали"]},
+ {t:"word",q:"Як було записано прізвище в старих документах? (одне слово)",a:["беруля"]},
+ {t:"mc",q:"Що зробив Мартин із документами наприкінці?",o:["Спалив","Подарував Гуляницькому","Відвіз до Петербурга","Сховав у скриню"]},
+ {t:"tf",q:"Правда чи міф?",s:[["Мартин хотів видати Мариську лише за «благородного».",1],["Мариська кохає Миколу Гуляницького.",1],["Мартина врешті визнали дворянином.",0]]}]},
+{s:2,a:"Карпенко-Карий",w:"Персонажі комедії",g:["💍","Весільний перстень Мариськи"],
+th:`<p><b>Мартин Боруля</b> — заможний, працьовитий хлібороб, але марнославний, упертий, наївний; соромиться свого селянського стану й тягнеться до «панства». Водночас у душі він не злий і любить родину.</p><p><b>Палажка</b> — дружина Мартина, проста жінка, яка плутається в «благородних» словах і звичаях. <b>Степан</b> — син, слабкий і безвольний дрібний чиновник, з якого батько хоче «зробити пана». <b>Мариська</b> — донька, щира, весела, кохає Миколу.</p><p><b>Гервасій Гуляницький</b> — сусід і давній приятель Мартина, розважливий хазяїн. <b>Микола</b> — його син, коханий Мариськи; разом вони кмітливо розладнують небажане сватання.</p>`,
+tl:"<b>Комічний персонаж</b> — герой, чиї вади (марнославство, пиха, наївність) викликають сміх.",
+q:[{t:"match",q:"Хто є хто?",p:[["Мартин","марнославний хлібороб, що мріє про дворянство"],["Палажка","дружина, плутає «благородні» слова"],["Степан","син, дрібний чиновник"],["Мариська","донька, кохає Миколу"]]},
+ {t:"word",q:"Яке прізвище в Миколи, коханого Мариськи?",a:["гуляницький"]},
+ {t:"mc",q:"Яка головна вада Мартина?",o:["Марнославство, прагнення «вийти в пани»","Лінощі","Жадібність до чужої землі","Пияцтво"]},
+ {t:"mc",q:"Хто такий Гервасій Гуляницький?",o:["Сусід і давній приятель Мартина","Повірений у справах","Наречений Мариськи","Брат Палажки"]},
+ {t:"tf",q:"Правда чи міф?",s:[["Мартин у душі не злий і любить родину.",1],["Палажка легко говорить «по-благородному».",0],["Мариська і Микола розладнують небажане сватання.",1]]}]},
+{s:2,a:"Карпенко-Карий",w:"Проблематика й теорія драми",g:["🔥","Ватра, що спалила марнославство"],
+th:`<p><b>«Мартин Боруля»</b> — соціально-побутова <b>комедія на 5 дій</b> з рисами трагікомедії: смішне поєднано з болем за людину, яка зневажає власне коріння.</p><p><b>Проблеми:</b> марнославство, зневага до свого селянського походження, прагнення «вийти в пани», бюрократизм і хабарництво (повірені й чиновники наживаються на простих людях), батьки і діти.</p><p>Мартина часто порівнюють з героєм комедії Мольєра <b>«Міщанин-шляхтич»</b> — Журденом, який теж прагнув стати дворянином.</p><p><b>Засоби комічного:</b> комізм ситуацій, характерів і мовний комізм (перекручування «благородних» слів).</p>`,
+tl:"<b>Драма як рід</b>: дія, ява (частина дії з незмінним складом персонажів), репліка, монолог, діалог, <b>ремарка</b> — авторське пояснення в тексті п’єси.",
+q:[{t:"match",q:"З’єднай поняття драми.",p:[["Ремарка","авторське пояснення в п’єсі"],["Ява","частина дії з незмінним складом персонажів"],["Репліка","висловлювання персонажа"],["Монолог","мова одного персонажа"]]},
+ {t:"mc",q:"З яким героєм Мольєра порівнюють Мартина Борулю?",o:["З Журденом («Міщанин-шляхтич»)","З Тартюфом","З Дон Кіхотом","З Гобсеком"]},
+ {t:"mc",q:"Скільки дій у комедії?",o:["П’ять","Три","Дві","Сім"]},
+ {t:"mc",q:"Яку проблему висміює комедія найгостріше?",o:["Марнославство й зневагу до власного походження","Війну з турками","Кріпацтво на Січі","Морські пригоди"]},
+ {t:"tf",q:"Правда чи міф?",s:[["У комедії висміяно бюрократизм і хабарництво.",1],["Мовний комізм — перекручування «благородних» слів.",1],["«Мартин Боруля» — трагедія, де всі герої гинуть.",0]]}]}
+];
+
+const $=s=>document.querySelector(s);
+const KEY="rizdvo10-lit-v1";
+let S={done:{},name:""};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.done)S=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
+const ndone=()=>Object.keys(S.done).length;
+
+function renderMap(){
+ $("#map").innerHTML=SEC.map((sc,si)=>{
+  const ids=ST.map((x,i)=>x.s===si?i:-1).filter(i=>i>=0);
+  const k=ids.filter(i=>S.done[i]).length;
+  return `<section class="sec" style="--c1:${sc.c[0]};--c2:${sc.c[1]}"><div class="sech"><h2>${sc.n}</h2><span>${k} з ${ids.length} станцій ${k===ids.length?"· "+sc.bonus[0]+" сюрприз отримано":""}</span></div><div class="garland" aria-hidden="true"></div><div class="tree">`+
+  ids.map(i=>{const x=ST[i],d=S.done[i];return `<button class="ball${d?" done":""}" data-i="${i}" style="--c1:${sc.c[0]};--c2:${sc.c[1]}" aria-label="Станція ${i+1}: ${esc(x.a)}, ${esc(x.w)}${d?", пройдено":""}"><span class="orb">${d?x.g[0]+"<i>✓</i>":i+1}</span><span class="au">${x.a}</span><span class="wk">${x.w}</span><span class="stars">${d?starStr(d):""}</span></button>`}).join("")+`</div></section>`}).join("");
+}
+function renderSack(){
+ const n=ndone();$("#fill").style.width=(n/ST.length*100)+"%";$("#cnt").textContent=n+" / "+ST.length;
+ $("#gifts").innerHTML=ST.map((x,i)=>S.done[i]?`<span title="${esc(x.g[1])}">${x.g[0]}</span>`:"").join("");
+ const stars=Object.values(S.done).reduce((a,b)=>a+b,0);
+ let msg;
+ if(!n)msg="Вітаю, юний читачу! Обирай будь-яку кульку на ялинці знань — за кожну пройдену станцію я покладу тобі подарунок.";
+ else if(n<ST.length)msg=`Чудово${S.name?", <b>"+esc(S.name)+"</b>":""}! У мішечку вже <b>${n}</b> ${n%10===1&&n!==11?"подарунок":(n%10>=2&&n%10<=4&&(n<10||n>20))?"подарунки":"подарунків"}. Лишилося ${ST.length-n} — я чекаю!`;
+ else msg=`Ти пройшов(-ла) усі ${ST.length} станцій і зібрав(-ла) <b>${stars}</b> зірок! Твій диплом чекає внизу.`;
+ $("#bubble").innerHTML=msg;
+ renderDip(stars);
+}
+function renderDip(stars){
+ const n=ndone(),all=n===ST.length;
+ $("#dip").innerHTML=`<h2>Диплом знавця літератури</h2>`+(all?`<p>Святий Миколай урочисто засвідчує, що</p><div class="who">${esc(S.name||"Юний читач")}</div><p>успішно пройшов(-ла) Різдвяну мандрівку 10 класу: ${ST.length} станцій за творами Нечуя-Левицького, Панаса Мирного й Івана Білика та Карпенка-Карого, і здобув(-ла) <b>${stars} з ${ST.length*3}</b> зірок.</p><div class="gg">${ST.map(x=>x.g[0]).join(" ")}</div><p>Христос рождається! Славімо Його!</p>`:`<p class="lock">Диплом відкриється, коли всі ${ST.length} подарунків будуть у мішечку. Зараз: <b>${n}</b> з ${ST.length}.</p><div class="gg">${ST.map((x,i)=>S.done[i]?x.g[0]:"🎁").join(" ")}</div>`)+
+ `<div class="row">${all?`<button class="btn" id="cp">Скопіювати результат</button>`:""}<button class="btn alt" id="rs">Почати мандрівку заново</button></div><p id="cpm" style="min-height:1.2em;margin:.5em 0 0;font-size:14px"></p>`;
+ const cp=$("#cp");if(cp)cp.onclick=()=>{const t=`${S.name||"Учень/учениця"} — Різдвяна мандрівка з літератури (10 клас): ${ST.length}/${ST.length} станцій, ${stars}/${ST.length*3} зірок.`;navigator.clipboard.writeText(t).then(()=>$("#cpm").textContent="Скопійовано! Можна надіслати вчителеві.",()=>$("#cpm").textContent=t)};
+ $("#rs").onclick=()=>{const m=$("#cpm");if(m.dataset.c){S={done:{},name:S.name};save();renderAll();window.scrollTo({top:0,behavior:"smooth"})}else{m.dataset.c=1;m.textContent="Натисни ще раз, щоб стерти всі подарунки й почати спочатку."}};
+}
+function renderAll(){renderMap();renderSack()}
+
+// ---------- станція
+let cur=null;
+let T0=null,TI=null;
+function tick(){const r=Math.max(0,2400-Math.floor((Date.now()-T0)/1000));$("#tm").textContent=r?`⏱ ${String(Math.floor(r/60)).padStart(2,"0")}:${String(r%60).padStart(2,"0")}`:"⏱ Час вийшов!";if(!r)clearInterval(TI)}
+function openSt(i){
+ if(!T0){T0=Date.now();tick();TI=setInterval(tick,1000)}
+ const x=ST[i],sc=SEC[x.s];cur={i,k:0,miss:0};
+ const pan=$("#pan");pan.style.setProperty("--c1",sc.c[0]);pan.style.setProperty("--c2",sc.c[1]);
+ pan.innerHTML=`<div class="ph"><small>Станція ${i+1} з ${ST.length} · ${sc.n}</small><h3 id="pt">${x.w}</h3><div class="au">${x.a}</div><button class="x" id="xx" aria-label="Закрити">×</button></div>
+ <div class="pb"><div class="theory"><h4>🕯️ Пригадаймо</h4>${x.th}<div class="tl">📚 <b>Теорія літератури.</b> ${x.tl.replace(/^<b>Теорія літератури\.<\/b>\s*/,"")}</div></div>
+ <div class="steps" id="steps"></div><div id="task"></div></div>`;
+ $("#xx").onclick=closeSt;$("#ov").classList.add("on");document.body.style.overflow="hidden";$("#ov").scrollTop=0;
+ renderTask();setTimeout(()=>$("#xx").focus(),30);
+}
+function closeSt(){$("#ov").classList.remove("on");document.body.style.overflow="";if(cur){const b=document.querySelector(`.ball[data-i="${cur.i}"]`);if(b)b.focus()}cur=null}
+function steps(){const n=ST[cur.i].q.length;$("#steps").innerHTML=`Завдання ${cur.k+1} з ${n} `+Array.from({length:n},(_,j)=>`<span class="dot ${j<cur.k?"ok":j===cur.k?"cur":""}"></span>`).join("")}
+function fb(ok,html){const f=$("#fb");f.className="fb on "+(ok?"g":"b");f.innerHTML=html}
+function nextBtn(){const n=ST[cur.i].q.length;$("#act").innerHTML=`<button class="btn" id="nx">${cur.k+1<n?"Наступне завдання →":"Отримати подарунок 🎁"}</button>`;$("#nx").onclick=()=>{cur.k++;cur.k<n?renderTask():finish()};$("#nx").focus()}
+const praise=["Чудово!","Влучно!","Молодець!","Блискуче!","Так тримати!","Правильно!"];
+const oops=["Майже! Спробуй ще раз.","Ой, не те. Перечитай «Пригадаймо» й спробуй знову.","Святий Миколай вірить у тебе — ще одна спроба!"];
+const pr=a=>a[Math.floor(Math.random()*a.length)];
+
+function renderTask(){
+ steps();const t=ST[cur.i].q[cur.k],box=$("#task");let wrongHere=false;
+ const miss=()=>{if(!wrongHere){cur.miss++;wrongHere=true}};
+ const done=extra=>{fb(true,"✅ <b>"+pr(praise)+"</b>"+(t.e?" "+t.e:"")+(extra||""));nextBtn()};
+ if(t.t==="mc"){
+  const o=shuf(t.o.map((v,j)=>({v,j})));
+  box.innerHTML=`<p class="q">${t.q}</p><div class="opts">${o.map(z=>`<button class="opt" data-j="${z.j}">${z.v}</button>`).join("")}</div><div class="fb" id="fb" role="status"></div><div class="act" id="act"></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.j==="0"){b.classList.add("good");box.querySelectorAll(".opt").forEach(z=>z.disabled=true);done()}else{b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");b.disabled=true;miss();fb(false,"❄️ "+pr(oops))}});
+ }else if(t.t==="tf"){
+  box.innerHTML=`<p class="q">${t.q}</p><div class="tf">${t.s.map((z,j)=>`<div class="tfr" data-j="${j}"><span>${z[0]}</span><div class="tfb"><button data-v="1">Правда</button><button data-v="0">Міф</button></div></div>`).join("")}</div><div class="fb" id="fb" role="status"></div><div class="act" id="act"><button class="btn" id="ck">Перевірити</button></div>`;
+  const pick={};box.querySelectorAll(".tfr").forEach(r=>r.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(r.classList.contains("good"))return;r.querySelectorAll("button").forEach(z=>z.classList.remove("on"));b.classList.add("on");pick[r.dataset.j]=+b.dataset.v;r.classList.remove("wrong")}));
+  $("#ck").onclick=()=>{if(Object.keys(pick).length<t.s.length){fb(false,"Познач кожне твердження: «Правда» чи «Міф».");return}let bad=0;box.querySelectorAll(".tfr").forEach(r=>{const j=r.dataset.j;if(pick[j]===t.s[j][1])r.classList.add("good");else{bad++;r.classList.remove("wrong");void r.offsetWidth;r.classList.add("wrong");delete pick[j];r.querySelectorAll("button").forEach(z=>z.classList.remove("on"))}});if(bad){miss();fb(false,`❄️ Помилок: ${bad}. Виправ виділені твердження.`)}else done()};
+ }else if(t.t==="match"){
+  const L=t.p.map((z,j)=>({v:z[0],j})),R=shuf(t.p.map((z,j)=>({v:z[1],j})));
+  box.innerHTML=`<p class="q">${t.q} <span style="font-weight:400;color:var(--mute);font-size:15px">Натисни ліворуч, потім праворуч.</span></p><div class="mt"><div class="col">${L.map(z=>`<button class="opt" data-s="L" data-j="${z.j}">${z.v}</button>`).join("")}</div><div class="col">${R.map(z=>`<button class="opt" data-s="R" data-j="${z.j}">${z.v}</button>`).join("")}</div></div><div class="fb" id="fb" role="status"></div><div class="act" id="act"></div>`;
+  let sel=null,got=0;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(b.classList.contains("done"))return;
+   if(b.dataset.s==="L"){box.querySelectorAll('[data-s="L"]').forEach(z=>z.classList.remove("pick"));sel=b;b.classList.add("pick");return}
+   if(!sel){fb(false,"Спершу обери елемент у лівому стовпчику.");return}
+   if(sel.dataset.j===b.dataset.j){sel.classList.remove("pick");sel.classList.add("done");b.classList.add("done");sel.disabled=b.disabled=true;sel=null;got++;$("#fb").className="fb";if(got===t.p.length)done()}
+   else{miss();b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");setTimeout(()=>b.classList.remove("wrong"),500);fb(false,"❄️ Ця пара не підходить. Спробуй іншу.")}});
+ }else if(t.t==="order"){
+  let pool=shuf(t.o.map((v,j)=>({v,j})));if(pool.every((z,j)=>z.j===j))pool.reverse();let ans=[];
+  box.innerHTML=`<p class="q">${t.q} <span style="font-weight:400;color:var(--mute);font-size:15px">Натискай у правильному порядку.</span></p><div class="ans" id="ans" aria-label="Твоя послідовність"></div><div class="pool" id="pool"></div><div class="fb" id="fb" role="status"></div><div class="act" id="act"><button class="btn alt" id="rst">Скинути</button></div>`;
+  const draw=()=>{$("#ans").innerHTML=ans.map(z=>`<span class="chip">${z.v}</span>`).join("");$("#pool").innerHTML=pool.map((z,k)=>`<button class="chip" data-k="${k}">${z.v}</button>`).join("");
+   $("#pool").querySelectorAll("button").forEach(b=>b.onclick=()=>{ans.push(pool.splice(+b.dataset.k,1)[0]);draw();if(!pool.length)check()})};
+  const check=()=>{if(ans.every((z,j)=>z.j===j)){$("#act").innerHTML="";done()}else{miss();fb(false,"❄️ Порядок не зовсім той. Натисни «Скинути» і спробуй ще!")}};
+  $("#rst").onclick=()=>{pool=shuf(t.o.map((v,j)=>({v,j})));ans=[];$("#fb").className="fb";draw()};draw();
+ }else if(t.t==="word"){
+  box.innerHTML=`<p class="q">${t.q}</p><form class="word" id="wf"><input id="wi" autocomplete="off" aria-label="Відповідь"><button class="btn">Перевірити</button></form><div class="fb" id="fb" role="status"></div><div class="act" id="act"></div>`;
+  const norm=s=>s.toLowerCase().replace(/[\s\-–—'’ʼ"«».,!]/g,"").replace(/b/g,"б");
+  $("#wf").onsubmit=e=>{e.preventDefault();const v=norm($("#wi").value);if(!v)return;if(t.a.some(a=>norm(a)===v)){$("#wi").disabled=true;$("#wf").querySelector("button").disabled=true;done()}else{miss();fb(false,"❄️ "+pr(oops)+(t.h?" Підказка: "+t.h:""))}};
+  setTimeout(()=>$("#wi").focus(),30);
+ }
+}
+function finish(){
+ const i=cur.i,x=ST[i],stars=cur.miss===0?3:cur.miss===1?2:1,first=!S.done[i];
+ S.done[i]=Math.max(S.done[i]||0,stars);save();
+ const sid=x.s,secDone=ST.every((y,j)=>y.s!==sid||S.done[j]);
+ const secNew=first&&secDone,all=ndone()===ST.length;
+ closeSt();renderAll();
+ $("#gcard").innerHTML=`<h3>${first?"Подарунок від Святого Миколая!":"Станцію пройдено знову!"}</h3><div class="box">${x.g[0]}</div><div class="gname">${x.g[1]}</div><div class="gst" aria-label="${stars} з 3 зірок">${starStr(stars)}</div><p style="margin:.3em 0">${stars===3?"Без жодної помилки — справжній знавець!":stars===2?"Майже бездоганно!":"Подарунок твій! А зірки можна покращити, пройшовши станцію ще раз."}</p>${secNew?`<div class="bonus">${SEC[sid].bonus[0]} ${SEC[sid].bonus[1]}</div>`:""}${all&&first?`<div class="bonus">🎉 Усі ${ST.length} подарунків зібрано! Диплом чекає внизу сторінки.</div>`:""}<div class="row"><button class="btn" id="gok">${all&&first?"До диплома":"До ялинки"}</button></div>`;
+ $("#gift").classList.add("on");confetti();
+ $("#gok").onclick=()=>{$("#gift").classList.remove("on");if(all&&first)$(".diploma").scrollIntoView({behavior:"smooth"});else{const b=document.querySelector(`.ball[data-i="${i}"]`);if(b){b.scrollIntoView({block:"center",behavior:"smooth"});b.focus({preventScroll:true})}}};
+ setTimeout(()=>$("#gok").focus(),40);
+}
+
+// ---------- сніг і конфеті
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv=$("#snow"),cx=cv.getContext("2d");let fl=[];
+const sz=()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;fl=Array.from({length:Math.round(cv.width/9)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,w:Math.random()*6}))};
+const snowRO=new ResizeObserver(sz);snowRO.observe(cv);
+function snow(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle="rgba(255,255,255,.9)";for(const f of fl){f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.5;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}if(!rm)requestAnimationFrame(snow)}
+requestAnimationFrame(snow);
+const cf=$("#conf"),cc=cf.getContext("2d");
+function confetti(){if(rm)return;cf.width=innerWidth;cf.height=innerHeight;const cols=["#c8102e","#f5c542","#1f9d55","#ffffff","#2f7fd1"];let p=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:-Math.random()*14-3,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6,a:Math.random()*6}));let t=0;
+ (function f(){cc.clearRect(0,0,cf.width,cf.height);for(const q of p){q.vy+=.35;q.x+=q.vx;q.y+=q.vy;q.a+=.2;cc.save();cc.translate(q.x,q.y);cc.rotate(q.a);cc.fillStyle=q.c;cc.fillRect(-4,-2.5,8,5);cc.restore()}if(++t<120)requestAnimationFrame(f);else cc.clearRect(0,0,cf.width,cf.height)})()}
+
+// ---------- події
+$("#map").addEventListener("click",e=>{const b=e.target.closest(".ball");if(b)openSt(+b.dataset.i)});
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeSt()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#gift").classList.contains("on"))$("#gok").click();else if(cur)closeSt()}});
+const nm=$("#nm");nm.value=S.name||"";nm.addEventListener("input",()=>{S.name=nm.value.trim();save();renderSack()});
+renderAll();
+}
+</script>
+</body>
+</html>
